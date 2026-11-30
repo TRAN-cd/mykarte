@@ -12,6 +12,7 @@ import { LogoutButton } from "@/app/_components/LogoutButton";
 import { SidePanel } from "@/app/_components/SidePanel";
 import { useIsGuest } from "@/app/_hooks/useIsGuest";
 import { BottomNav } from "@/app/_components/BottomNav";
+import { SpHeader } from "@/app/_components/SpHeader";
 
 const SIDEBAR_ITEMS = [
   { href: "/mykarte", icon: HomeIcon, label: "ホーム" },
@@ -35,6 +36,7 @@ export default function DashboardLayout({
   return (
     <div className="flex flex-col flex-1 bg-[url('/images/shared/bg.png')] bg-no-repeat bg-cover bg-fixed">
       <main className="flex-1">
+        <SpHeader />
         <div className="md:flex md:justify-center md:items-center md:px-5 md:h-screen">
           <div className="max-w-[1300px] w-full mx-auto  md:h-[90vh] md:bg-(--color-bg)/50 md:rounded-[30px] md:shadow-[0px_4px_30px_0px_rgba(26,153,96,0.04)] md:p-[15px]">
             <div className="flex md:h-full">
