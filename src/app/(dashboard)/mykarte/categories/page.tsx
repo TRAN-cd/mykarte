@@ -47,6 +47,8 @@ export default function CategoriesPage() {
   }
 
   const handleDelete = async (id: number) => {
+    if (!confirm("このカテゴリーを削除しますか？")) return
+    
     try {
       await apiFetch.del(`/api/categories/${id}/`)
       mutate()
@@ -70,7 +72,7 @@ export default function CategoriesPage() {
   );
 
   return (
-    <div className="px-6 py-5">
+    <div className="px-3 md:px-6 md:py-5">
       <PageHeader pageTitle="カテゴリー" />
 
       <ul className="flex flex-col gap-3">
