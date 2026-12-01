@@ -27,7 +27,7 @@ export const UserInfoCard = () => {
   }, [userIcon])
 
   return (
-    <div className="flex justify-end items-center gap-3 pr-2">
+    <div className="flex justify-end items-center gap-3 md:pr-2">
       <p className="text-sm font-semibold">{userName}</p>
       <Image
         src={avatarUrl ?? "/images/avatar/happy.png"}
