@@ -120,14 +120,14 @@ export default function AccountInfo() {
   }
 
   if (isLoading) return (
-    <div className="px-6 py-5">
+    <div className="px-3 md:px-6 md:py-5">
       <p className="text-sm text-(--color-sub) text-center py-10">読み込み中...</p>
     </div>
   );
 
 
   return (
-    <div className="px-6 py-5 w-full">
+    <div className="px-3 md:px-6 md:py-5 w-full">
       <PageHeader pageTitle="アカウント情報変更" />
 
       {

@@ -27,7 +27,7 @@ export default function Unsubscribe() {
   }
 
   return (
-    <div className="px-6 py-5 w-full">
+    <div className="px-3 md:px-6 md:py-5 w-full">
       <PageHeader pageTitle="アカウント削除" />
 
       <div className="bg-(--color-danger-bg) p-6 rounded-[10px] border border-(--color-danger)/20 flex items-start gap-3 max-w-121 w-full mb-6">

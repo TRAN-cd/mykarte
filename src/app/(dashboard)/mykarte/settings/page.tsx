@@ -7,7 +7,7 @@ import { SettingCard } from "@/app/_components/settings/SettingCard";
 export default function Setting() {
 
   return (
-    <div className="px-6 py-5 w-full">
+    <div className="px-3 md:px-6 md:py-5 w-full">
       <PageHeader pageTitle="設定" />
 
       <div className="flex flex-col gap-9">

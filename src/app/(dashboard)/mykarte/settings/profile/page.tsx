@@ -104,13 +104,13 @@ export default function Profile() {
   }
 
   if (isLoading) return (
-    <div className="px-6 py-5">
+    <div className="px-3 md:px-6 md:py-5">
       <p className="text-sm text-(--color-sub) text-center py-10">読み込み中...</p>
     </div>
   );
 
   if (error) return (
-    <div className="px-6 py-5">
+    <div className="px-3 md:px-6 md:py-5">
       <p className="text-sm text-(--color-danger) text-center py-10 bg-(--color-danger-bg) rounded-[5px] border border-(--color-danger)">
         プロフィール情報の取得に失敗しました。
       </p>
@@ -118,7 +118,7 @@ export default function Profile() {
   );
 
   return (
-    <div className="px-6 py-5 w-full">
+    <div className="px-3 md:px-6 md:py-5 w-full">
       <PageHeader pageTitle="プロフィール変更" />
 
       <div className="flex flex-col gap-8 max-w-121 w-full">
