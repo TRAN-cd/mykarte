@@ -3,17 +3,17 @@
 import { useState } from "react"
 import { AiSummaryCard } from "./AiSummaryCard"
 import { RecordButtonCard } from "./RecordButtonCard"
-import { UserInfoCard } from "./UserInfoCard"
 import { WeekCalendar } from "./WeekCalendar"
 import { AiSummaryHistory } from "./AiSummaryHistory"
+import { UserMenu } from "./UserMenu"
 
 export const SidePanel = () => {
   const [isHistoryOpen, setIsHistoryOpen] = useState(false)
 
   return (
-    <div className="relative overflow-hidden bg-(--color-bg) rounded-[0_15px_15px_0] max-w-[314px] w-full">
+    <div className="hidden md:block relative overflow-hidden bg-(--color-bg) rounded-[0_15px_15px_0] max-w-[314px] w-full">
       <div className="h-full overflow-y-auto p-[20px_12px]">
-        <UserInfoCard />
+        <UserMenu />
         <div className="pt-9 flex flex-col gap-5">
           <RecordButtonCard />
           <AiSummaryCard onOpenHistory={() => setIsHistoryOpen(true)}/>

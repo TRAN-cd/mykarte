@@ -102,7 +102,7 @@ export const AiSummaryCard = ({ onOpenHistory }: Props) => {
 
 
   return (
-    <div>
+    <div className="pb-3 border-b border-(--color-sub)/20 md:pb-0 md:border-b-0">
       <div className="bg-linear-to-br from-[#D6F2E5] to-[#E8F8F0] border-2 border-(--color-primary) px-5 py-6 rounded-[20px] shadow-[0px_10px_50px_0px_rgba(28,43,36,0.1)]">
 
         <button
@@ -152,24 +152,41 @@ export const AiSummaryCard = ({ onOpenHistory }: Props) => {
         )}
       </div>
 
-      <div className="flex justify-end items-center gap-4 py-3">
+      {/* 1行目：SPは左に期間変更・?、右に過去のAI要約 ／ PCは右寄せ */}
+      <div className="flex justify-between md:justify-end items-center gap-3 md:gap-4 py-3">
+        <div className="flex items-center gap-2 md:gap-4">
+          <button
+            type="button"
+            onClick={() => setIsPeriodOpen(!isPeriodOpen)}
+            aria-expanded={isPeriodOpen}
+            className="flex items-center gap-1 duration-300 cursor-pointer hover:opacity-70"
+          >
+            <span className="text-xs font-medium text-(--color-primary) whitespace-nowrap">
+              <span className="md:hidden">期間を変更</span>
+              <span className="hidden md:inline">指定する期間を変更</span>
+            </span>
+            <Image src="/images/shared/icon_sort.svg" alt="" width="18" height="18" />
+          </button>
+          <button
+            type="button"
+            onClick={() => setIsHelpOpen(!isHelpOpen)}
+            aria-label="AI要約についての説明"
+            aria-expanded={isHelpOpen}
+            className="cursor-pointer duration-300 hover:opacity-70"
+          >
+            <Image src="/images/shared/icon_help.svg" alt="" width="24" height="24" className="w-4.5 h-4.5 md:w-6 md:h-6" />
+          </button>
+        </div>
+
+        {/* SPのみ */}
         <button
           type="button"
-          onClick={() => setIsPeriodOpen(!isPeriodOpen)}
-          aria-expanded={isPeriodOpen}
-          className="flex items-center gap-1 duration-300 cursor-pointer hover:opacity-70"
+          onClick={onOpenHistory}
+          className="md:hidden flex items-center gap-1 duration-300 cursor-pointer hover:opacity-70"
         >
-          <span className="text-xs font-medium text-(--color-primary)">指定する期間を変更</span>
-          <Image src="/images/shared/icon_sort.svg" alt="" width="18" height="18" />
-        </button>
-        <button
-          type="button"
-          onClick={() => setIsHelpOpen(!isHelpOpen)}
-          aria-label="AI要約についての説明"
-          aria-expanded={isHelpOpen}
-          className="cursor-pointer duration-300 hover:opacity-70"
-        >
-          <Image src="/images/shared/icon_help.svg" alt="" width="24" height="24" />
+          <Image src="/images/shared/icon_past.svg" alt="" width="16" height="16" />
+          <span className="text-xs font-medium text-(--color-primary) whitespace-nowrap">過去のAI要約を確認する</span>
+          <Image src="/images/shared/icon_arrow01.svg" alt="" width="14" height="14" />
         </button>
       </div>
 
@@ -181,10 +198,10 @@ export const AiSummaryCard = ({ onOpenHistory }: Props) => {
           }`}
       >
         <p className="text-xs text-(--color-primary)">AI要約は、記録した内容をもとにAIがまとめたものです。医療アドバイスや診断ではありません。体調の異変については、医療機関にご相談ください。<br />
-        {isGuest
-          ? "ゲストアカウントでの要約の作成は、ゲスト全体で1日5回までです。"
-          : "要約の作成は月20回までです。"
-        }
+          {isGuest
+            ? "ゲストアカウントでの要約の作成は、ゲスト全体で1日5回までです。"
+            : "要約の作成は月20回までです。"
+          }
         </p>
       </div>
 
@@ -257,10 +274,12 @@ export const AiSummaryCard = ({ onOpenHistory }: Props) => {
         </div>
       </div>
 
+      {/* PCのみ */}
       <button
         type="button"
         onClick={onOpenHistory}
-        className="w-full flex justify-center items-center gap-1 pt-3 border-t border-(--color-sub)/20 duration-300 cursor-pointer hover:opacity-70">
+        className="hidden md:flex w-full justify-center items-center gap-1 pt-3 border-t border-(--color-sub)/20 duration-300 cursor-pointer hover:opacity-70"
+      >
         <Image src="/images/shared/icon_past.svg" alt="" width="16" height="16" />
         <span className="text-xs font-medium text-(--color-primary)">過去のAI要約を確認する</span>
         <Image src="/images/shared/icon_arrow01.svg" alt="" width="14" height="14" />

@@ -7,8 +7,13 @@ import Image from "next/image";
 import { useFetch } from "@/app/_hooks/useFetch";
 import { DashboardResponse } from "@/app/api/dashboard/route";
 import { formatDate } from "@/app/_libs/formatDate";
+import { useState } from "react";
+import { RecordButtonCard } from "@/app/_components/RecordButtonCard";
+import { AiSummaryCard } from "@/app/_components/AiSummaryCard";
+import { AiSummaryHistory } from "@/app/_components/AiSummaryHistory";
 
 export default function HomePage() {
+  const [isHistoryOpen, setIsHistoryOpen] = useState(false)
 
   const { data, isLoading, error } = useFetch<DashboardResponse>("/api/dashboard")
   const summaryData = data || {
@@ -32,23 +37,30 @@ export default function HomePage() {
   );
 
   return (
-    <div className="px-6 py-5 w-full">
+    <div className="px-3 md:px-6 md:py-5 w-full">
       <PageHeader pageTitle="ホーム" />
 
+      {/* SPのみ */}
+      <div className="md:hidden flex flex-col gap-5 mb-6">
+        <RecordButtonCard />
+        <AiSummaryCard onOpenHistory={() => setIsHistoryOpen(true)} />
+      </div>
+
       <div className="flex flex-col gap-3">
-        <ul className="flex gap-3 w-full">
-          <li className="bg-white rounded-[20px] px-5 py-3 flex justify-between items-baseline border border-(--color-bg) flex-1 min-w-0">
-            <p className="font-en text-4xl leading-none font-bold text-(--color-primary)">{summaryData.thisMonthCount}</p>
-            <p className="text-[10px] text-(--color-sub)">今月の記録数</p>
-          </li>
-          <li className="bg-white rounded-[20px] px-5 py-3 flex justify-between items-baseline border border-(--color-bg) flex-1 min-w-0">
-            <p className="font-en text-4xl leading-none font-bold text-(--color-primary)">{summaryData.lastMonthCount}</p>
-            <p className="text-[10px] text-(--color-sub)">先月の記録数</p>
-          </li>
-          <li className="bg-white rounded-[20px] px-5 py-3 flex justify-between items-baseline border border-(--color-bg) flex-1 min-w-0">
-            <p className="font-en text-4xl leading-none font-bold text-(--color-primary)">{summaryData.visitCount}</p>
-            <p className="text-[10px] text-(--color-sub)">今月の受診回数</p>
-          </li>
+        <ul className="flex gap-2 md:gap-3 w-full">
+          {[
+            { count: summaryData.thisMonthCount, label: "今月の記録数" },
+            { count: summaryData.lastMonthCount, label: "先月の記録数" },
+            { count: summaryData.visitCount, label: "今月の受診回数" },
+          ].map(({ count, label }) => (
+            <li
+              key={label}
+              className="bg-white rounded-[20px] px-3 md:px-5 py-3 flex flex-col items-center gap-1 md:flex-row md:justify-between md:items-baseline border border-(--color-bg) flex-1 min-w-0"
+            >
+              <p className="font-en text-3xl md:text-4xl leading-none font-bold text-(--color-primary)">{count}</p>
+              <p className="text-[10px] text-(--color-sub)">{label}</p>
+            </li>
+          ))}
         </ul>
 
         <div className="bg-white rounded-[20px] p-5 border border-(--color-bg) w-full">
@@ -94,13 +106,13 @@ export default function HomePage() {
               <ArrowIcon02 className="w-3.5" />
             </Link>
           </div>
-          <ul className="flex flex-col gap-1.5 px-3">
+          <ul className="flex flex-col gap-1.5 md:px-3">
             {
               summaryData.analysisData.map((elem) => {
                 return (
                   <li key={elem.categoryId} className="w-full flex justify-between items-center gap-3 bg-white border border-(--color-bg) rounded-[10px] px-2.5 py-3">
-                    <div className="flex flex-col gap-2 max-w-[80%] w-full">
-                      <div className="flex justify-between">
+                    <div className="flex flex-col gap-2 flex-1 min-w-0">
+                      <div className="flex flex-wrap justify-between gap-y-1">
                         <div className="flex items-center gap-2">
                           <p className="text-[10px] text-(--color-primary) font-medium bg-(--color-bg) px-2 py-0.5 border border-(--color-primary) rounded-[10px]">{elem.name}</p>
                           <p className="text-[10px]">{elem._count}件</p>
@@ -127,6 +139,14 @@ export default function HomePage() {
             }
           </ul>
         </div>
+      </div>
+
+      {/* SPのみ */}
+      <div
+        inert={!isHistoryOpen}
+        className={`md:hidden fixed inset-0 z-50 bg-linear-to-br from-[#D6F2E5] to-[#E8F8F0] px-5 py-6 overflow-y-auto transition-transform duration-300 ${isHistoryOpen ? "translate-x-0" : "translate-x-full"}`}
+      >
+        <AiSummaryHistory onClose={() => setIsHistoryOpen(false)} />
       </div>
     </div>
   );

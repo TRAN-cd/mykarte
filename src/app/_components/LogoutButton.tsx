@@ -5,7 +5,11 @@ import { useState } from "react";
 import { supabase } from "@/app/_libs/supabase";
 import { useRouter } from "next/navigation";
 
-export function LogoutButton() {
+type Props = {
+  showLabel?: boolean
+}
+
+export function LogoutButton({ showLabel = false }: Props) {
   const [isLoggingOut, setIsLoggingOut] = useState(false)
   const router = useRouter()
 
@@ -13,9 +17,9 @@ export function LogoutButton() {
     setIsLoggingOut(true)
     try {
       const { error } = await supabase.auth.signOut()
-      if(error) throw error
+      if (error) throw error
       router.replace("/login")
-    } catch (error) {
+    } catch {
       alert("ログアウトに失敗しました。")
     } finally {
       setIsLoggingOut(false)
@@ -28,10 +32,10 @@ export function LogoutButton() {
         type="button"
         onClick={handleLogout}
         disabled={isLoggingOut}
-        className="flex w-full items-center gap-2.5 p-2.5 max-lg:justify-center duration-300 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+        className={`flex w-full items-center gap-2.5 p-2.5 duration-300 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed ${showLabel ? "" : "max-lg:justify-center"}`}
       >
-        <LogoutIcon className="w-5 " />
-        <span className="font-medium max-lg:hidden text-sm">
+        <LogoutIcon className="w-5" />
+        <span className={`font-medium text-sm ${showLabel ? "" : "max-lg:hidden"}`}>
           {isLoggingOut ? "ログアウト中・・・" : "ログアウト"}
         </span>
       </button>
