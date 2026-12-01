@@ -121,7 +121,7 @@ export default function Profile() {
     <div className="px-3 md:px-6 md:py-5 w-full">
       <PageHeader pageTitle="プロフィール変更" />
 
-      <div className="flex flex-col gap-8 max-w-121 w-full">
+      <div className="flex flex-col gap-6 md:gap-8 max-w-121 w-full">
         <form
           onSubmit={handleSubmit(onSubmit)}
           className="bg-white border border-(--color-sub)/20 rounded-[10px] p-5"
@@ -164,7 +164,7 @@ export default function Profile() {
 
             <label
               htmlFor="avatarKey"
-              className="w-30 text-xs text-(--color-primary) border border-(--color-primary) rounded-[8px] px-4 py-2 hover:opacity-80 duration-300 cursor-pointer"
+              className="w-fit text-xs text-(--color-primary) border border-(--color-primary) rounded-[8px] px-4 py-2 hover:opacity-80 duration-300 cursor-pointer"
             >
               画像を選択する
               <input

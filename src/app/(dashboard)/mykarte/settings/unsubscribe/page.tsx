@@ -59,7 +59,7 @@ export default function Unsubscribe() {
             <label htmlFor="checkbox" className="text-sm">上記の内容を理解した上で、アカウントを削除することに同意します。</label>
           </div>
         </div>
-        <div className="flex gap-3">
+        <div className="flex flex-wrap justify-end gap-3">
           <Link
             href="/mykarte/settings"
             className="bg-white px-7 py-2 rounded-[5px] text-xs border border-(--color-text)/20 hover:opacity-70 duration-300 cursor-pointer"
