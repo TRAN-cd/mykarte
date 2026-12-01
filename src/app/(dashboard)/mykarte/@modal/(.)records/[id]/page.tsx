@@ -11,6 +11,7 @@ import { apiFetch } from "@/app/_libs/apiFetch";
 import { handleApiError } from "@/app/_libs/handleApiError";
 import { useSWRConfig } from "swr";
 import { useSupabaseSession } from "@/app/_hooks/useSupabaseSession";
+import { RecordModal } from "@/app/_components/records/RecordModal";
 
 
 export default function EditRecords() {
@@ -66,20 +67,12 @@ export default function EditRecords() {
   }
 
   return (
-    <div
-      onClick={() => router.back()}
-      className="fixed inset-0 z-50 bg-black/30 flex items-center justify-center p-4"
-    >
-      <div
-        onClick={(e) => e.stopPropagation()}
-        className="bg-(--color-bg) rounded-[20px] p-8 max-w-3xl w-full max-h-[90vh] overflow-y-auto"
-      >
-        <RecordForm
-          mode="edit"
-          defaultValues={defaultValues}
-          onSubmit={handleUpdateRecord}
-        />
-      </div>
-    </div>
+    <RecordModal>
+      <RecordForm
+        mode="edit"
+        defaultValues={defaultValues}
+        onSubmit={handleUpdateRecord}
+      />
+    </RecordModal>
   )
 }
