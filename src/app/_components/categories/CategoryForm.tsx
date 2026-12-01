@@ -40,6 +40,8 @@ export const CategoryForm = ({
     mode: "all"
   })
 
+  const inputId = mode === "new" ? "new-category" : "edit-category"
+
   return (
     <>
       <form onSubmit={handleSubmit(async (data) => {
@@ -49,14 +51,20 @@ export const CategoryForm = ({
         }
       })}>
         <div className="bg-white px-3 py-2.5 rounded-[5px] border border-(--color-bg) max-w-136 w-full">
-          <div className="flex justify-between items-center gap-2">
-            <div className="flex items-center gap-1 max-w-108 w-full">
+          <div
+            className={
+              mode === "edit"
+                ? "flex flex-col md:flex-row md:justify-between md:items-center gap-2"
+                : "flex justify-between items-center gap-2"
+            }
+          >
+            <div className="flex items-center gap-1 md:max-w-108 w-full">
               {mode !== "edit" && (
                 <Image src="/images/shared/icon_plus.svg" alt="" width="24" height="24" />
               )}
-              <label htmlFor="name" className="sr-only">カテゴリー名</label>
+              <label htmlFor={inputId} className="sr-only">カテゴリー名</label>
               <input
-                id="name"
+                id={inputId}
                 type="text"
                 className="w-full border border-(--color-primary) rounded-[5px] px-2.5 py-1.5 text-sm font-medium placeholder:text-(--color-sub)"
                 placeholder={placeholder}
@@ -67,7 +75,7 @@ export const CategoryForm = ({
                 disabled={disabled || isSubmitting}
               />
             </div>
-            <div className="flex items-center gap-2">
+            <div className="flex justify-end items-center gap-2 shrink-0">
               {mode === "edit" && (
                 <button
                   type="button"

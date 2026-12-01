@@ -120,14 +120,14 @@ export default function AccountInfo() {
   }
 
   if (isLoading) return (
-    <div className="px-6 py-5">
+    <div className="px-3 md:px-6 md:py-5">
       <p className="text-sm text-(--color-sub) text-center py-10">読み込み中...</p>
     </div>
   );
 
 
   return (
-    <div className="px-6 py-5 w-full">
+    <div className="px-3 md:px-6 md:py-5 w-full">
       <PageHeader pageTitle="アカウント情報変更" />
 
       {
@@ -138,15 +138,15 @@ export default function AccountInfo() {
             </p>
           </div>
         ) : (
-          <div className="flex flex-col gap-8 max-w-121 w-full">
+          <div className="flex flex-col gap-6 md:gap-8 max-w-121 w-full">
             {/* メールアドレス変更 */}
             {errors.root?.serverError && (
-              <p className="text-(--color-danger) text-xs border border-(--color-danger) bg-(--color-danger-bg) max-w-115 w-full text-center p-3 rounded-[10px]">
+              <p className="text-(--color-danger) text-xs border border-(--color-danger) bg-(--color-danger-bg) w-full text-center p-3 rounded-[10px]">
                 {errors.root.serverError.message}
               </p>
             )}
             {emailSubmitSuccess && (
-              <p className="text-(--color-primary) text-xs border border-(--color-primary) bg-(--color-bg) max-w-115 w-full text-center p-3 rounded-[10px]">
+              <p className="text-(--color-primary) text-xs border border-(--color-primary) bg-(--color-bg) w-full text-center p-3 rounded-[10px]">
                 新しいメールアドレスに確認メールを送信しました。<br />メール内のリンクを選択して、変更を完了してください。
               </p>
             )}
@@ -186,7 +186,7 @@ export default function AccountInfo() {
 
             {/* パスワード変更 */}
             {errorsPw.root?.serverError && (
-              <p className="text-(--color-danger) text-xs border border-(--color-danger) bg-(--color-danger-bg) max-w-115 w-full text-center p-3 rounded-[10px]">
+              <p className="text-(--color-danger) text-xs border border-(--color-danger) bg-(--color-danger-bg) w-full text-center p-3 rounded-[10px]">
                 {errorsPw.root.serverError.message}
               </p>
             )}
@@ -236,7 +236,7 @@ export default function AccountInfo() {
                 パスワードを変更
               </button>
               {passwordSubmitSuccess && (
-                <p className="text-(--color-primary) text-xs border border-(--color-primary) bg-(--color-bg) max-w-115 w-full text-center p-3 rounded-[10px] mt-3">
+                <p className="text-(--color-primary) text-xs border border-(--color-primary) bg-(--color-bg) w-full text-center p-3 rounded-[10px] mt-3">
                   パスワードを変更しました。
                 </p>
               )}

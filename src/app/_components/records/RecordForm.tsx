@@ -101,10 +101,10 @@ export const RecordForm = ({
   }
 
   return (
-    <div className="px-6 py-5">
-      <PageHeader pageTitle={ mode === "new" ? "新規記録" : "記録の編集" } />
+    <div className="px-3 md:px-6 md:py-5">
+      <PageHeader pageTitle={mode === "new" ? "新規記録" : "記録の編集"} />
 
-      <div className="flex flex-col gap-6 p-5 bg-white rounded-[20px] border-(--color-bg) border">
+      <div className="flex flex-col gap-6 p-4 md:p-5 bg-white rounded-[20px] border-(--color-bg) border">
         <form
           onSubmit={handleSubmit(handleSave)}
           action=""
@@ -136,7 +136,7 @@ export const RecordForm = ({
               control={control}
               rules={{ required: true }}
               render={({ field }) => (
-                <div className="flex items-center gap-5 mt-3">
+                <div className="flex flex-col md:flex-row md:items-center gap-3 md:gap-5 mt-3">
                   <RecordTypeCard
                     cardIcon={RecordIcon}
                     cardTitle="日常の記録"
@@ -233,11 +233,11 @@ export const RecordForm = ({
               <p>詳しく記録する</p>
             </div>
 
-            <div className={`flex flex-col gap-6 bg-(--color-card-bg) rounded-[10px] border border-(--color-primary) overflow-hidden transition-all duration-300 ${isDetailOpen ? "max-h-96 mt-2.5 p-3 opacity-100" : "max-h-0 opacity-0"}`}>
-              <div className="flex gap-5.5 w-full">
-                <fieldset className="flex flex-col gap-3 max-w-64 w-full">
+            <div className={`flex flex-col gap-6 bg-(--color-card-bg) rounded-[10px] border border-(--color-primary) overflow-hidden transition-all duration-300 ${isDetailOpen ? "max-h-[600px] md:max-h-96 mt-2.5 p-3 opacity-100" : "max-h-0 opacity-0"}`}>
+              <div className="flex flex-col md:flex-row gap-6 md:gap-5.5 w-full">
+                <fieldset className="flex flex-col gap-3 md:max-w-64 w-full">
                   <legend className="text-xs font-medium text-(--color-sub) pb-3">強さ・程度</legend>
-                  <div className="flex items-center gap-1.5 w-full">
+                  <div className="flex flex-wrap items-center gap-1.5 w-full">
                     <label className="flex items-center gap-1 text-xs text-(--color-sub) py-0.5 px-1.5 bg-white border border-(--color-primary) rounded-xl cursor-pointer duration-300 has-checked:text-(--color-primary) has-checked:font-medium has-checked:border-(--color-primary) has-checked:bg-(--color-bg)">
                       <input type="radio" value="mild" className="hidden" {...register("severityLevel")} disabled={isSubmitting} />
                       <MildIcon className="w-3" />
@@ -259,9 +259,9 @@ export const RecordForm = ({
                     </label>
                   </div>
                 </fieldset>
-                <fieldset className="flex flex-col gap-3 max-w-46 w-full">
+                <fieldset className="flex flex-col gap-3 md:max-w-46 w-full">
                   <legend className="text-xs font-medium text-(--color-sub) pb-3">時間帯</legend>
-                  <div className="flex items-center gap-1.5 w-full">
+                  <div className="flex flex-wrap items-center gap-1.5 w-full">
                     <label className="flex items-center gap-1 text-xs text-(--color-sub) py-0.5 px-1.5 bg-white border border-(--color-primary) rounded-[10px] cursor-pointer duration-300 has-checked:text-(--color-primary) has-checked:font-medium has-checked:border-(--color-primary) has-checked:bg-(--color-bg)">
                       <input type="checkbox" value="morning" className="hidden" {...register("timeZone")} disabled={isSubmitting} />
                       <span className="">朝</span>
@@ -285,8 +285,8 @@ export const RecordForm = ({
                   </div>
                 </fieldset>
               </div>
-              <div className="flex gap-5.5 w-full">
-                <div className="flex flex-col max-w-64 w-full">
+              <div className="flex flex-col md:flex-row gap-6 md:gap-5.5 w-full">
+                <div className="flex flex-col md:max-w-64 w-full">
                   <label htmlFor="treatment" className="text-xs font-medium text-(--color-sub) pb-3">対処したこと</label>
                   <textarea
                     id="treatment"
@@ -298,7 +298,7 @@ export const RecordForm = ({
                   >
                   </textarea>
                 </div>
-                <div className="flex flex-col max-w-46 w-full">
+                <div className="flex flex-col md:max-w-46 w-full">
                   <label htmlFor="nextVisit" className="text-xs font-medium text-(--color-sub)">次回受診予定日</label>
                   <Controller
                     name="nextVisit"
@@ -327,7 +327,7 @@ export const RecordForm = ({
                 disabled={isSubmitting}
               >
                 <p className="text-[13px] font-medium duration-300 group-hover:text-(--color-primary)">
-                  { mode === "new" ? "戻る" : "キャンセル" }
+                  {mode === "new" ? "戻る" : "キャンセル"}
                 </p>
               </button>
               <button

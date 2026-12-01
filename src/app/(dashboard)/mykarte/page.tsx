@@ -23,13 +23,13 @@ export default function HomePage() {
   }
 
   if (isLoading) return (
-    <div className="px-6 py-5">
+    <div className="px-3 md:px-6 md:py-5">
       <p className="text-sm text-(--color-sub) text-center py-10">読み込み中...</p>
     </div>
   );
 
   if (error) return (
-    <div className="px-6 py-5">
+    <div className="px-3 md:px-6 md:py-5">
       <p className="text-sm text-(--color-danger) text-center py-10 bg-(--color-danger-bg) rounded-[5px] border border-(--color-danger)">
         データの取得に失敗しました。
       </p>

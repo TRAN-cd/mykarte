@@ -7,10 +7,10 @@ import { SettingCard } from "@/app/_components/settings/SettingCard";
 export default function Setting() {
 
   return (
-    <div className="px-6 py-5 w-full">
+    <div className="px-3 md:px-6 md:py-5 w-full">
       <PageHeader pageTitle="設定" />
 
-      <div className="flex flex-col gap-9">
+      <div className="flex flex-col gap-6 md:gap-9">
         <div className="bg-white border border-(--color-sub)/20 rounded-[10px] p-5 pb-2 max-w-121 w-full">
           <h3 className="text-[13px] font-medium pb-2.5">アカウント</h3>
 

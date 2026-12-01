@@ -134,13 +134,13 @@ export default function NewRecords() {
   }
 
   if (isLoading) return (
-    <div className="px-6 py-5">
+    <div className="px-3 md:px-6 md:py-5">
       <p className="text-sm text-(--color-sub) text-center py-10">読み込み中...</p>
     </div>
   );
 
   if (error) return (
-    <div className="px-6 py-5">
+    <div className="px-3 md:px-6 md:py-5">
       <p className="text-sm text-(--color-danger) text-center py-10 bg-(--color-danger-bg) rounded-[5px] border border-(--color-danger)">
         記録の取得に失敗しました。
       </p>
@@ -148,19 +148,19 @@ export default function NewRecords() {
   );
 
   return (
-    <div className="px-6 py-5 w-full">
+    <div className="px-3 md:px-6 md:py-5 w-full">
       <PageHeader pageTitle="記録一覧" />
 
       <p className="text-xs pb-2 text-(--color-primary)">カテゴリーや期間から絞り込み</p>
-      <div className="flex gap-3 mb-3">
-        <div className="relative max-w-46 w-full">
+      <div className="grid grid-cols-2 gap-2 md:flex md:gap-3 mb-3">
+        <div className="relative col-span-2 md:max-w-46 w-full">
           <Image src="/images/shared/icon_arrow02.svg" alt="" width="16" height="16" className="absolute top-1/2 -translate-y-1/2 right-3 pointer-events-none" />
           <label htmlFor="category-select"></label>
           <select
             id="category-select"
             value={paramCategory}
             onChange={(e) => updateParam("category", e.target.value)}
-            className="w-full bg-(--color-card-bg) border border-(--color-sub) rounded-[10px] px-3 py-2 text-[10px] appearance-none"
+            className="w-full bg-(--color-card-bg) border border-(--color-sub) rounded-[10px] pl-3 pr-8 py-2 text-[10px] appearance-none truncate"
           >
             <option value="allCategories">全てのカテゴリー</option>
             {categories.map((cat) => (
@@ -169,14 +169,14 @@ export default function NewRecords() {
           </select>
         </div>
 
-        <div className="relative max-w-46 w-full">
+        <div className="relative md:max-w-46 w-full">
           <Image src="/images/shared/icon_arrow02.svg" alt="" width="16" height="16" className="absolute top-1/2 -translate-y-1/2 right-3 pointer-events-none" />
           <label htmlFor="recordType-select"></label>
           <select
             id="recordType-select"
             value={paramRecordType}
             onChange={(e) => updateParam("type", e.target.value)}
-            className="w-full bg-(--color-card-bg) border border-(--color-sub) rounded-[10px] px-3 py-2 text-[10px] appearance-none"
+            className="w-full bg-(--color-card-bg) border border-(--color-sub) rounded-[10px] pl-3 pr-8 py-2 text-[10px] appearance-none truncate"
           >
             <option value="allRecordType">すべての記録タイプ</option>
             <option value="daily">日常の記録</option>
@@ -184,14 +184,14 @@ export default function NewRecords() {
           </select>
         </div>
 
-        <div className="relative max-w-46 w-full">
+        <div className="relative md:max-w-46 w-full">
           <Image src="/images/shared/icon_arrow02.svg" alt="" width="16" height="16" className="absolute top-1/2 -translate-y-1/2 right-3 pointer-events-none" />
           <label htmlFor="period-select"></label>
           <select
             id="period-select"
             value={paramPeriod}
             onChange={(e) => updateParam("period", e.target.value)}
-            className="w-full bg-(--color-card-bg) border border-(--color-sub) rounded-[10px] px-3 py-2 text-[10px] appearance-none"
+            className="w-full bg-(--color-card-bg) border border-(--color-sub) rounded-[10px] pl-3 pr-8 py-2 text-[10px] appearance-none truncate"
           >
             <option value="allPeriod">全期間</option>
             <option value="2weeks">直近2週間</option>
@@ -251,7 +251,7 @@ export default function NewRecords() {
                       </ul>
                     }
                   </div>
-                  <div className="flex flex-col gap-3 py-2.5 pl-2.5 pr-10">
+                  <div className="flex flex-col gap-3 py-2.5 pl-2.5 md:pr-10">
                     <p className="text-sm font-medium">{elem.content}</p>
                     <div className="w-fit flex flex-col gap-1.5 bg-(--color-card-bg) px-4 py-2.5 rounded-[10px]">
                       <dl className="flex gap-1.5 text-[10px] font-medium">
@@ -268,9 +268,10 @@ export default function NewRecords() {
                   </div>
                 </div>
 
-                <div className="absolute right-5 bottom-5">
+                <div className="flex justify-end mt-3 md:mt-0 md:absolute md:right-5 md:bottom-5">
                   <div className="flex gap-2">
                     <button
+                      type="button"
                       onClick={() => handleDelete(elem.id)}
                       className="block w-7 h-7 bg-white rounded-[50%] border border-(--color-text)/20 duration-300 hover:border-(--color-danger) hover:bg-(--color-danger-bg) group cursor-pointer">
                       <div className="h-full flex justify-center items-center">
