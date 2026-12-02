@@ -6,7 +6,7 @@ import Link from "next/link"
 export default function Page() {
 
   return (
-    <div className="flex flex-col max-w-208 w-full mx-auto pt-25 px-5">
+    <div className="flex flex-col max-w-208 w-full mx-auto pt-10 md:pt-25 px-5">
       <section className="relative z-2">
         <div className="lead">
           <h2 className="text-2xl font-bold pb-3">利用規約</h2>
@@ -152,26 +152,26 @@ export default function Page() {
           </div>
           <div className="flex flex-col gap-3 pt-6">
             <div className="flex flex-col gap-6 bg-white p-6 rounded-[10px] border border-(--color-sub)">
-              <dl className="flex gap-10 pb-3 border-b border-(--color-sub)/20">
-                <dt className="flex gap-2.25 w-37">
+              <dl className="flex flex-col md:flex-row gap-1.5 md:gap-10 pb-3 border-b border-(--color-sub)/20">
+                <dt className="flex gap-2.25 md:w-37 shrink-0">
                   <Image src="/images/shared/icon_office.svg" alt="" width={24} height={24} />
                   <p className="text-(--color-sub)">事業者名</p>
                 </dt>
-                <dd>ダミー</dd>
+                <dd className="pl-8.25 md:pl-0 break-all">ダミー</dd>
               </dl>
-              <dl className="flex gap-10 pb-3 border-b border-(--color-sub)/20">
-                <dt className="flex gap-2.25 w-37">
+              <dl className="flex flex-col md:flex-row gap-1.5 md:gap-10 pb-3 border-b border-(--color-sub)/20">
+                <dt className="flex gap-2.25 md:w-37 shrink-0">
                   <Image src="/images/shared/icon_place.svg" alt="" width={24} height={24} />
                   <p className="text-(--color-sub)">所在地</p>
                 </dt>
-                <dd>ダミー</dd>
+                <dd className="pl-8.25 md:pl-0 break-all">ダミー</dd>
               </dl>
-              <dl className="flex gap-10 pb-3 border-b border-(--color-sub)/20">
-                <dt className="flex gap-2.25 w-37">
+              <dl className="flex flex-col md:flex-row gap-1.5 md:gap-10 pb-3 border-b border-(--color-sub)/20">
+                <dt className="flex gap-2.25 md:w-37 shrink-0">
                   <Image src="/images/shared/icon_mail.svg" alt="" width={24} height={24} />
                   <p className="text-(--color-sub)">メールアドレス</p>
                 </dt>
-                <dd>mykartemogu@gmail.com</dd>
+                <dd className="pl-8.25 md:pl-0 break-all">mykartemogu@gmail.com</dd>
               </dl>
             </div>
           </div>

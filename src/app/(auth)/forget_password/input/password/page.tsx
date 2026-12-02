@@ -64,7 +64,7 @@ export default function Page() {
 
       <Card>
         <h2 className="text-center text-2xl font-bold">パスワードの再設定</h2>
-        <p className="text-center text-[15px] leading-relaxed">新しいパスワードを入力し、<br />【設定する】を押してください。</p>
+        <p className="text-center text-[15px] leading-relaxed">新しいパスワードを入力し、<br className="hidden md:block" />【設定する】を押してください。</p>
 
         <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-3">
           <Input

@@ -38,13 +38,13 @@ export default function Page() {
           redirectTo: `${appUrl}/forget_password/input/password`,
         })
 
-        if (error) {
-          setError("root.serverError", {
-            type: "manual",
-            message: getAuthErrorMessage(error.code)
-          })
-          return
-        }
+      if (error) {
+        setError("root.serverError", {
+          type: "manual",
+          message: getAuthErrorMessage(error.code)
+        })
+        return
+      }
 
       setIsSuccess(true)
     } catch (error) {
@@ -59,8 +59,8 @@ export default function Page() {
     <div className="flex flex-col gap-4 items-center justify-center w-full">
       {isSuccess && (
         <p className="text-(--color-text) text-xs border border-(--color-sub) bg-(--color-bg) max-w-115 w-full text-center p-3 rounded-[10px]">
-          パスワードリセットに必要なメールを送信しました。<br />
-          30分以内にメール記載のリンクをクリックし、<br />
+          パスワードリセットに必要なメールを送信しました。<br className="hidden md:block" />
+          30分以内にメール記載のリンクをクリックし、<br className="hidden md:block" />
           パスワードの再設定に進んでください。</p>
       )}
       {isSubmitting && <p className="text-(--color-primary) text-xs border border-(--color-sub) bg-(--color-bg) max-w-115 w-full text-center p-3 rounded-[10px]">送信中</p>}
@@ -71,9 +71,9 @@ export default function Page() {
       )}
 
       <Card>
-        <h2 className="text-center text-2xl font-bold">パスワードをリセットする</h2>
+        <h2 className="text-center text-xl md:text-2xl font-bold">パスワードをリセットする</h2>
         <p className="text-center text-[15px] leading-relaxed">
-          「パスワード再設定ページのURL」を、<br />登録メールアドレスに送信します。<br />登録メールアドレスを入力し【送信する】を<br />押してください。
+          「パスワード再設定ページのURL」を、<br className="hidden md:block" />登録メールアドレスに送信します。<br className="hidden md:block" />登録メールアドレスを入力し【送信する】を<br className="hidden md:block" />押してください。
         </p>
 
         <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-3">
