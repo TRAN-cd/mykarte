@@ -70,7 +70,7 @@ export default function ContactPage() {
   }
 
   return (
-    <div className="flex flex-col max-w-208 w-full mx-auto py-25 px-5">
+    <div className="flex flex-col max-w-208 w-full mx-auto pt-10 pb-16 md:py-25 px-5">
       <h2 className="text-2xl font-bold pb-6">お問い合わせ</h2>
 
       <ul className="flex gap-3 pb-6 [&_li]:text-[10px] [&_li]:font-medium [&_li]:border [&_li]:border-(--color-primary) [&_li]:px-3 [&_li]:py-1.5 [&_li]:rounded-[20px]">
@@ -189,18 +189,18 @@ export default function ContactPage() {
             </p>
           )}
 
-          <div className="bg-white border border-(--color-sub) rounded-[10px] flex flex-col gap-3 p-6 mt-9 mb-6">
+          <div className="bg-white border border-(--color-sub) rounded-[10px] flex flex-col gap-3 p-4 md:p-6 mt-9 mb-6">
             <div className="flex flex-col gap-1.5 pb-3 border-b border-(--color-sub)/20">
               <p className="text-xs text-(--color-sub)">氏名</p>
               <p>{nameValue}</p>
             </div>
-            <div className="flex flex-col gap-1.5 pb-3 border-b border-(--color-sub)/20 ">
+            <div className="flex flex-col gap-1.5 pb-3 border-b border-(--color-sub)/20">
               <p className="text-xs text-(--color-sub)">メールアドレス</p>
-              <p>{emailValue}</p>
+              <p className="break-all">{emailValue}</p>
             </div>
             <div className="flex flex-col gap-1.5">
               <p className="text-xs text-(--color-sub)">内容</p>
-              <p>{contentValue}</p>
+              <p className="whitespace-pre-wrap break-words">{contentValue}</p>
             </div>
           </div>
 
@@ -227,7 +227,7 @@ export default function ContactPage() {
       {/* 完了ステップ */}
       {step === "complete" && (
         <div className="max-w-115 w-full">
-          <div className="bg-white border border-(--color-sub) rounded-[10px] flex flex-col items-center gap-3 p-6 mt-9">
+          <div className="bg-white border border-(--color-sub) rounded-[10px] flex flex-col items-center gap-3 p-4 md:p-6 mt-9">
             <div className="w-12 bg-(--color-bg) rounded-full p-3">
               <Image src="/images/shared/icon_complete.svg" width="24" height="24" alt="" />
             </div>
