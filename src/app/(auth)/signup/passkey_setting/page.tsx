@@ -85,7 +85,7 @@ export default function Page() {
       )}
 
       <Card>
-        <h2 className="text-center text-2xl font-bold">パスワードを設定してください</h2>
+        <h2 className="text-center text-xl md:text-2xl font-bold">パスワードを設定してください</h2>
         <p className="text-center text-[15px] leading-relaxed">パスワードを設定して登録を完了してください。</p>
 
         <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-3">

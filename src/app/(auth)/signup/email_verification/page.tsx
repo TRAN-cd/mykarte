@@ -125,9 +125,9 @@ export default function Page() {
       )}
 
       <Card>
-        <h2 className="text-center text-2xl font-bold">確認コードを入力してください</h2>
+        <h2 className="text-center text-xl md:text-2xl font-bold">確認コードを入力してください</h2>
         <p className="text-center text-[15px] leading-relaxed">
-          <span className="font-bold">{email}</span> に確認コードを<br />記載したメールを送信しました。<br />記載されている確認コードを入力してください。
+          <span className="font-bold break-all">{email}</span> に確認コードを<br className="hidden md:block" />記載したメールを送信しました。<br className="hidden md:block" />記載されている確認コードを入力してください。
         </p>
 
         <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-3">
@@ -156,7 +156,7 @@ export default function Page() {
           />
         </form>
 
-        <p className="text-center text-xs leading-relaxed">確認メールが届かない場合や誤って削除した場合は、<br />以下より再度送信してください。</p>
+        <p className="text-center text-xs leading-relaxed">確認メールが届かない場合や誤って削除した場合は、<br className="hidden md:block" />以下より再度送信してください。</p>
 
         <form onSubmit={handleSubmitResend(onReSubmit)} className="flex flex-col gap-3">
           <div className="w-25 mx-auto">

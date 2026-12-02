@@ -102,7 +102,7 @@ export default function Page() {
         <h2 className="text-center text-2xl font-bold pb-6">ログイン</h2>
         <div className="grid md:grid-cols-2 gap-8">
           <div className="flex flex-col gap-3">
-            <p className="text-center text-[15px] leading-relaxed">登録したメールアドレスとパスワードをご入力の上、<br />【ログイン】ボタンを押してください。</p>
+            <p className="text-center text-[15px] leading-relaxed">  登録したメールアドレスとパスワードをご入力の上、<br className="hidden md:block" />【ログイン】ボタンを押してください。</p>
 
             <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-3">
               <Input
@@ -171,7 +171,7 @@ export default function Page() {
               他の方法でログインする
             </p>
 
-            <p className="text-center text-xs leading-relaxed">初めてGoogleアカウントでご利用の方は、18歳以上であり、<br /><a href="/user_policy" target="_blank" className="text-(--color-link) border-b hover:border-transparent hover:opacity-70 duration-300">利用規約</a>・<a href="/privacy" target="_blank" className="text-(--color-link) border-b hover:border-transparent hover:opacity-70 duration-300">プライバシーポリシー</a>に同意のうえご利用ください。</p>
+            <p className="text-center text-xs leading-relaxed">初めてGoogleアカウントでご利用の方は、18歳以上であり、<br className="hidden md:block" /><a href="/user_policy" target="_blank" className="text-(--color-link) border-b hover:border-transparent hover:opacity-70 duration-300">利用規約</a>・<a href="/privacy" target="_blank" className="text-(--color-link) border-b hover:border-transparent hover:opacity-70 duration-300">プライバシーポリシー</a>に同意のうえご利用ください。</p>
             <GoogleAuthButton label="Googleでログイン" />
 
             <button
@@ -183,7 +183,7 @@ export default function Page() {
               <span>{isGuestLoggingIn ? "ログイン中…" : "ゲストとしてログイン"}</span>
             </button>
             <p className="text-center text-[10px] text-(--color-sub)">
-              ※ゲストでは、入力した内容が他のゲストにも表示されます。<br />実際の健康情報は入力しないでください。
+              ※ゲストでは、入力した内容が他のゲストにも表示されます。<br className="hidden md:block" />実際の健康情報は入力しないでください。
             </p>
           </div>
         </div>

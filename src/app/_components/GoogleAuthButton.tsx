@@ -21,12 +21,13 @@ export const GoogleAuthButton = ({label, disabled}: Props) => {
   return (
     <div className="flex justify-center items-center gap-6">
       <button
+        type="button"
         onClick={handleGoogleLogin}
-        className="flex justify-center gap-3 w-full border border-(--color-sub) px-17.25 py-1.75 rounded-[5px] enabled:hover:opacity-70 duration-300 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+        className="flex justify-center items-center gap-3 w-full border border-(--color-sub) px-4 py-1.75 rounded-[5px] enabled:hover:opacity-70 duration-300 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
         disabled={disabled}
       >
-        <Image src="/icons/google.png" alt="googleアカウント" width={30} height={26} />
-        <p>{label}</p>
+        <Image src="/icons/google.png" alt="" width={30} height={26} />
+        <span className="whitespace-nowrap">{label}</span>
       </button>
     </div>
   )
