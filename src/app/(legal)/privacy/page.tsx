@@ -6,7 +6,7 @@ import Link from "next/link"
 export default function Page() {
 
   return (
-    <div className="flex flex-col max-w-208 w-full mx-auto pt-25 px-5">
+    <div className="flex flex-col max-w-208 w-full mx-auto pt-10 md:pt-25 px-5">
       <section className="relative z-2">
         <div className="lead">
           <h2 className="text-2xl font-bold pb-3">プライバシーポリシー</h2>
@@ -107,15 +107,15 @@ export default function Page() {
               </ul>
             </div>
             <p className="leading-7 pl-[2em] indent-[-2em]">２．前項の定めにかかわらず、当社は、サービスの運営・提供のため、以下の事業者に個人情報の取扱いを委託します。委託先に対しては、適切な監督を行います。</p>
-            <div className="flex flex-col gap-6 bg-(--color-bg) p-6 rounded-[0_5px_5px_0] border-l-4 border-(--color-primary)">
+            <div className="flex flex-col gap-6 bg-(--color-bg) p-4 md:p-6 rounded-[0_5px_5px_0] border-l-4 border-(--color-primary)">
               <div className="flex flex-col gap-3">
                 <p className="font-bold"><span className="font-en">Supabase, Inc.</span>（米国）</p>
-                <div>
-                  <dl className="flex">
+                <div className="flex flex-col gap-2 md:gap-0">
+                  <dl className="flex flex-col md:flex-row">
                     <dt className="whitespace-nowrap">委託内容：</dt>
                     <dd>データベースの管理、認証機能および画像保存機能の提供</dd>
                   </dl>
-                  <dl className="flex">
+                  <dl className="flex flex-col md:flex-row">
                     <dt className="whitespace-nowrap">取り扱うデータ：</dt>
                     <dd>メールアドレス、ユーザー名、プロフィール画像、健康記録データ、AI要約、お問い合わせ内容</dd>
                   </dl>
@@ -123,12 +123,12 @@ export default function Page() {
               </div>
               <div className="flex flex-col gap-3">
                 <p className="font-bold"><span className="font-en">Vercel Inc.</span>（米国）</p>
-                <div>
-                  <dl className="flex">
+                <div className="flex flex-col gap-2 md:gap-0">
+                  <dl className="flex flex-col md:flex-row">
                     <dt className="whitespace-nowrap">委託内容：</dt>
                     <dd>Webアプリケーションのホスティング、AI要約の生成（Vercel AI Gatewayを経由し、Google LLCのAIサービスを利用）</dd>
                   </dl>
-                  <dl className="flex">
+                  <dl className="flex flex-col md:flex-row">
                     <dt className="whitespace-nowrap">取り扱うデータ：</dt>
                     <dd>アクセスログ、要約の対象期間の健康記録</dd>
                   </dl>
@@ -136,12 +136,12 @@ export default function Page() {
               </div>
               <div className="flex flex-col gap-3">
                 <p className="font-bold"><span className="font-en">Resend, Inc.</span>（米国）</p>
-                <div>
-                  <dl className="flex">
+                <div className="flex flex-col gap-2 md:gap-0">
+                  <dl className="flex flex-col md:flex-row">
                     <dt className="whitespace-nowrap">委託内容：</dt>
                     <dd>お問い合わせ通知メールの送信</dd>
                   </dl>
-                  <dl className="flex">
+                  <dl className="flex flex-col md:flex-row">
                     <dt className="whitespace-nowrap">取り扱うデータ：</dt>
                     <dd>お問い合わせ時に入力された氏名、メールアドレス、お問い合わせ内容</dd>
                   </dl>
@@ -198,7 +198,7 @@ export default function Page() {
           </div>
           <div className="flex flex-col gap-3 pt-6">
             <p className="leading-7">当社のサービスは、Cookie及びこれに類する技術を利用することがあります。これらの技術は、当社によるサービスの利用状況等の把握に役立ち、サービス向上に資するものです。Cookieを無効化されたいユーザーは、ウェブブラウザの設定を変更することによりCookieを無効化することができます。但し、Cookieを無効化すると、当社のサービスの一部の機能をご利用いただけなくなる場合があります。</p>
-            <div className="flex flex-col gap-6 bg-(--color-bg) p-6 rounded-[0_5px_5px_0] border-l-4 border-(--color-primary)">
+            <div className="flex flex-col gap-6 bg-(--color-bg) p-4 md:p-6 rounded-[0_5px_5px_0] border-l-4 border-(--color-primary)">
               <p className="leading-7">ログイン状態の維持のため、Supabaseが提供する認証機能においてCookieを使用しています。このCookieはサービスの提供に必要なもので、無効にするとログイン機能が正常に動作しない場合があります。</p>
             </div>
           </div>
@@ -220,26 +220,26 @@ export default function Page() {
           <div className="flex flex-col gap-3 pt-6">
             <p className="leading-7">本ポリシーに関するお問い合わせ、および個人情報の開示・訂正・利用停止等のご請求は、下記の窓口までお願いいたします。ご本人確認を行った上で、法令に基づき合理的な期間内に対応いたします。なお、手数料は無料です。</p>
             <div className="flex flex-col gap-6 bg-white p-6 rounded-[10px] border border-(--color-sub)">
-              <dl className="flex gap-10 pb-3 border-b border-(--color-sub)/20">
-                <dt className="flex gap-2.25 w-37">
-                  <Image src="/images/shared/icon_office.svg" alt="" width={24} height={24}/>
+              <dl className="flex flex-col md:flex-row gap-1.5 md:gap-10 pb-3 border-b border-(--color-sub)/20">
+                <dt className="flex gap-2.25 md:w-37 shrink-0">
+                  <Image src="/images/shared/icon_office.svg" alt="" width={24} height={24} />
                   <p className="text-(--color-sub)">事業者名</p>
                 </dt>
-                <dd>ダミー</dd>
+                <dd className="pl-8.25 md:pl-0 break-all">ダミー</dd>
               </dl>
-              <dl className="flex gap-10 pb-3 border-b border-(--color-sub)/20">
-                <dt className="flex gap-2.25 w-37">
-                  <Image src="/images/shared/icon_place.svg" alt="" width={24} height={24}/>
+              <dl className="flex flex-col md:flex-row gap-1.5 md:gap-10 pb-3 border-b border-(--color-sub)/20">
+                <dt className="flex gap-2.25 md:w-37 shrink-0">
+                  <Image src="/images/shared/icon_place.svg" alt="" width={24} height={24} />
                   <p className="text-(--color-sub)">所在地</p>
                 </dt>
-                <dd>ダミー</dd>
+                <dd className="pl-8.25 md:pl-0 break-all">ダミー</dd>
               </dl>
-              <dl className="flex gap-10 pb-3 border-b border-(--color-sub)/20">
-                <dt className="flex gap-2.25 w-37">
-                  <Image src="/images/shared/icon_mail.svg" alt="" width={24} height={24}/>
+              <dl className="flex flex-col md:flex-row gap-1.5 md:gap-10 pb-3 border-b border-(--color-sub)/20">
+                <dt className="flex gap-2.25 md:w-37 shrink-0">
+                  <Image src="/images/shared/icon_mail.svg" alt="" width={24} height={24} />
                   <p className="text-(--color-sub)">メールアドレス</p>
                 </dt>
-                <dd>mykartemogu@gmail.com</dd>
+                <dd className="pl-8.25 md:pl-0 break-all">mykartemogu@gmail.com</dd>
               </dl>
             </div>
           </div>
