@@ -12,6 +12,11 @@
   --color-link: #1F7FBF;          /* リンク */
 }
 
+@theme {
+  --color-lp-bg: #F8F5EC;
+
+}
+
 @media (prefers-color-scheme: dark) {
   :root {
     --background: #0a0a0a;
@@ -21,6 +26,16 @@
 
 html {
   scroll-behavior: smooth;
+}
+
+html:has([data-page="lp"]) {
+  font-size: calc(100vw / 1440 * 16);
+}
+
+@media (max-width: 767px) {
+  html:has([data-page="lp"]) {
+    font-size: calc(100vw / 390 * 16);
+  }
 }
 
 body {
