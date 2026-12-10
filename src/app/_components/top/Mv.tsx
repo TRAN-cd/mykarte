@@ -115,7 +115,7 @@ export default function Mv() {
           width={450}
           height={342}
           alt=""
-          className="w-87.5 md:w-112.5 h-auto mb-7.5 md:mt-5 md:mb-0"
+          className="w-87.5 md:w-112.5 h-auto mb-7.5 md:mt-10 md:mb-0"
           preload
         />
       </div>

@@ -1,16 +1,21 @@
 import Header from "./_components/Header"
 import Footer from "./_components/Footer"
 import Mv from "./_components/top/Mv";
+import About from "./_components/top/About";
+import HowToUse from "./_components/top/HowToUse";
+import Features from "./_components/top/Features";
+import UseCases from "./_components/top/UseCases";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 bg-lp-bg">
+    <div className="flex flex-col flex-1 bg-lp-bg overflow-x-clip">
       <Header variant="floating" />
-      <main className="flex-1" data-page="lp">
+      <main className="flex-1 pb-25 md:pb-30" data-page="lp">
         <Mv />
-        {/* <div className="font-bold text-6xl w-full flex justify-center items-center h-[80vh]">
-          Topページコンテンツ
-        </div> */}
+        <About />
+        <HowToUse />
+        <Features />
+        <UseCases />
       </main>
       <Footer />
     </div>

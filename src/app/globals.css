@@ -14,6 +14,8 @@
 
 @theme {
   --color-lp-bg: #F8F5EC;
+  --color-lp-bubble: #DDF0E3;
+  --color-lp-bubble-text: #1F5C3A;
   --text-15: 0.9375rem;
 
 }

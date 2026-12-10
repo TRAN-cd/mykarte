@@ -12,8 +12,8 @@ type Props = {
 const NAV_ITEMS = [
   { href: "/#about", label: <><span className="font-en">my</span>カルテとは</> },
   { href: "/#use", label: "使い方" },
-  { href: "/#function", label: "便利な機能" },
-  { href: "/#scene", label: "活用シーン" },
+  { href: "/#features", label: "便利な機能" },
+  { href: "/#use-cases", label: "活用シーン" },
   { href: "/#faq", label: "よくあるご質問" },
 ]
 
