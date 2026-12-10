@@ -4,6 +4,7 @@ import Mv from "./_components/top/Mv";
 import About from "./_components/top/About";
 import HowToUse from "./_components/top/HowToUse";
 import Features from "./_components/top/Features";
+import UseCases from "./_components/top/UseCases";
 
 export default function Home() {
   return (
@@ -14,6 +15,7 @@ export default function Home() {
         <About />
         <HowToUse />
         <Features />
+        <UseCases />
       </main>
       <Footer />
     </div>
