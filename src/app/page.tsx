@@ -5,6 +5,7 @@ import About from "./_components/top/About";
 import HowToUse from "./_components/top/HowToUse";
 import Features from "./_components/top/Features";
 import UseCases from "./_components/top/UseCases";
+import Faq from "./_components/top/Faq";
 
 export default function Home() {
   return (
@@ -16,6 +17,7 @@ export default function Home() {
         <HowToUse />
         <Features />
         <UseCases />
+        <Faq />
       </main>
       <Footer />
     </div>

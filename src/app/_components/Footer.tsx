@@ -1,7 +1,4 @@
-'use client'
-
 import Link from "next/link"
-import { useRouter } from "next/navigation"
 
 export default function Footer(){
 
@@ -20,7 +17,7 @@ export default function Footer(){
           </li>
         </ul>
       </nav>
-      <small className="font-en text-sm font-semibold text-(--color-text)/70 p-2">&copy; 2026 mykarte</small>
+      <small className="font-en text-sm font-semibold text-(--color-text)/70 p-2">&copy; mykarte. All rights reserved.</small>
     </footer>
   )
 }
