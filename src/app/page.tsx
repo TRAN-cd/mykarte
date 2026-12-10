@@ -3,6 +3,7 @@ import Footer from "./_components/Footer"
 import Mv from "./_components/top/Mv";
 import About from "./_components/top/About";
 import HowToUse from "./_components/top/HowToUse";
+import Features from "./_components/top/Features";
 
 export default function Home() {
   return (
@@ -12,7 +13,7 @@ export default function Home() {
         <Mv />
         <About />
         <HowToUse />
-        
+        <Features />
       </main>
       <Footer />
     </div>
