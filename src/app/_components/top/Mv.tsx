@@ -77,7 +77,7 @@ export default function Mv() {
                 width={352}
                 height={72}
                 alt="myカルテ"
-                className="w-72.5 md:w-88 h-auto"
+                className="w-50 md:w-88 h-auto"
                 preload
               />
             </h2>
