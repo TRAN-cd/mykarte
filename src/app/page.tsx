@@ -6,10 +6,11 @@ import HowToUse from "./_components/top/HowToUse";
 import Features from "./_components/top/Features";
 import UseCases from "./_components/top/UseCases";
 import Faq from "./_components/top/Faq";
+import FixedCta from "./_components/top/FixedCta";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 bg-lp-bg overflow-x-clip">
+    <div className="flex flex-col flex-1 bg-lp-bg overflow-x-clip pb-20 md:pb-0">
       <Header variant="floating" />
       <main className="flex-1 pb-25 md:pb-30" data-page="lp">
         <Mv />
@@ -20,6 +21,7 @@ export default function Home() {
         <Faq />
       </main>
       <Footer />
+      <FixedCta />
     </div>
   );
 }

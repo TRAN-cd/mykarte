@@ -42,7 +42,7 @@ export default function Faq() {
           <li key={item.question}>
             <details
               open={index === 0}
-              className="group bg-white rounded-[1.25rem] shadow-lp-card
+              className="group bg-white rounded-[1.25rem] shadow-lp-card drop-shadow-[0_0.2rem_1rem_rgba(91,182,127,0.18)]
                 [interpolate-size:allow-keywords]
                 [&::details-content]:h-0 [&::details-content]:overflow-hidden
                 open:[&::details-content]:h-auto
