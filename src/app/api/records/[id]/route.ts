@@ -164,6 +164,19 @@ export const PUT = async (
         { status: 400 }
       );
 
+    // カテゴリーが本人のものか確認
+    const category = await prisma.category.findFirst({
+      where: {
+        id: Number(recordCategory),
+        userId,
+      },
+    });
+    if (!category)
+      return NextResponse.json(
+        { message: "選択したカテゴリーが見つかりません。" },
+        { status: 400 }
+      );
+
     // recordTypeの変換
     const recordTypeConverted = convertRecordType(recordType);
 
@@ -262,7 +275,10 @@ export const DELETE = async (
       },
     });
 
-    return NextResponse.json({ message: "記録を削除しました。" }, { status: 200 });
+    return NextResponse.json(
+      { message: "記録を削除しました。" },
+      { status: 200 }
+    );
   } catch (error) {
     if (error instanceof Error)
       return NextResponse.json({ message: error.message }, { status: 400 });

@@ -7,9 +7,18 @@ import {
   SeverityLevel,
   TimeZoneType,
 } from "@/app/_type/RecordTypes";
-import { convertRecordType, convertSeverityLevel } from "@/app/_libs/recordApiConverters";
+import {
+  convertRecordType,
+  convertSeverityLevel,
+} from "@/app/_libs/recordApiConverters";
 import { Prisma } from "@/generated/prisma/client";
-import { subMonths, subWeeks, subYears, startOfYear, endOfYear } from "date-fns";
+import {
+  subMonths,
+  subWeeks,
+  subYears,
+  startOfYear,
+  endOfYear,
+} from "date-fns";
 
 export type CreateRecordRequestBody = {
   recordAt: string;
@@ -78,6 +87,19 @@ export const POST = async (request: Request) => {
         { status: 400 }
       );
 
+    // カテゴリーが本人のものか確認
+    const category = await prisma.category.findFirst({
+      where: {
+        id: Number(recordCategory),
+        userId,
+      },
+    });
+    if (!category)
+      return NextResponse.json(
+        { message: "選択したカテゴリーが見つかりません。" },
+        { status: 400 }
+      );
+      
     // recordTypeの変換
     const recordTypeConverted = convertRecordType(recordType);
 
@@ -115,7 +137,6 @@ export const POST = async (request: Request) => {
   }
 };
 
-
 export type RecordResponse = {
   records: {
     id: number;
@@ -137,8 +158,8 @@ export type RecordResponse = {
     }[];
     treatment: string | null;
     nextVisit: Date | null;
-  }[]
-}
+  }[];
+};
 
 // 記録（一覧）情報取得
 ///////////////////
@@ -169,33 +190,33 @@ export const GET = async (request: Request) => {
     const userId = dbUser.id;
 
     // 絞り込み機能
-    const where: Prisma.RecordWhereInput = { userId }
+    const where: Prisma.RecordWhereInput = { userId };
     if (category) {
-      where.recordCategories = { some: {categoryId: Number(category)}}
+      where.recordCategories = { some: { categoryId: Number(category) } };
     }
     if (type) {
-      where.recordType = convertRecordType(type as RecordCategoryType)
+      where.recordType = convertRecordType(type as RecordCategoryType);
     }
     if (period === "1month") {
-      where.recordAt = { gte: subMonths(new Date(), 1) }
+      where.recordAt = { gte: subMonths(new Date(), 1) };
     }
     if (period === "2weeks") {
-      where.recordAt = { gte: subWeeks(new Date(), 2) }
+      where.recordAt = { gte: subWeeks(new Date(), 2) };
     }
     if (period === "2months") {
-      where.recordAt = { gte: subMonths(new Date(), 2) }
+      where.recordAt = { gte: subMonths(new Date(), 2) };
     }
     if (period === "3months") {
-      where.recordAt = { gte: subMonths(new Date(), 3) }
+      where.recordAt = { gte: subMonths(new Date(), 3) };
     }
     if (period === "thisYear") {
-      where.recordAt = { gte: startOfYear(new Date()) }
+      where.recordAt = { gte: startOfYear(new Date()) };
     }
     if (period === "lastYear") {
-      where.recordAt = { 
+      where.recordAt = {
         gte: startOfYear(subYears(new Date(), 1)),
-        lte: endOfYear(subYears(new Date(), 1))
-      }
+        lte: endOfYear(subYears(new Date(), 1)),
+      };
     }
 
     // 記録データ取得
@@ -203,16 +224,17 @@ export const GET = async (request: Request) => {
       where,
       include: {
         recordCategories: true,
-        recordTimeZones: true
+        recordTimeZones: true,
       },
       orderBy: {
-        recordAt: "desc"
+        recordAt: "desc",
       },
-    })
+    });
 
-    return NextResponse.json<RecordResponse>({ records: getRecords}, {status: 200})
-
-
+    return NextResponse.json<RecordResponse>(
+      { records: getRecords },
+      { status: 200 }
+    );
   } catch (error) {
     if (error instanceof Error)
       return NextResponse.json({ message: error.message }, { status: 400 });
