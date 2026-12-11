@@ -9,7 +9,7 @@ const FEATURE_ITEMS = [
 
 export default function Features() {
   return (
-    <section id="features" className="pt-25 md:pt-30 isolate relative after:absolute after:-z-10 after:top-42 md:after:top-20 after:-left-20 md:after:left-10 after:w-65 md:after:w-100 after:h-54 md:after:h-83 after:bg-[url('/images/top/shape04.png')] after:bg-contain after:bg-no-repeat">
+    <section id="features" className="pt-25 md:pt-30 isolate relative after:absolute after:-z-10 after:top-42 md:after:top-20 after:-left-20 md:after:left-10 after:w-65 md:after:w-100 after:h-54 md:after:h-83 after:bg-[url('/images/top/shape04.webp')] after:bg-contain after:bg-no-repeat">
       <SectionTitle en="Features">便利な機能</SectionTitle>
 
       <ul className="md:max-w-325 w-full mx-auto md:px-5 flex flex-col md:flex-row justify-center md:gap-18 

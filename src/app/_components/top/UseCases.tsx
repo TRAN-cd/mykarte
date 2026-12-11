@@ -23,9 +23,9 @@ export default function UseCases() {
   return (
     <section id="use-cases" className="pt-25 md:pt-30 isolate relative 
       before:absolute before:-z-10 before:top-50 md:before:top-60 before:left-2 md:before:left-30
-      before:w-15 md:before:w-23 before:h-13 md:before:h-19.5 before:bg-[url('/images/top/shape06.png')] before:bg-contain before:bg-no-repeat
+      before:w-15 md:before:w-23 before:h-13 md:before:h-19.5 before:bg-[url('/images/top/shape06.webp')] before:bg-contain before:bg-no-repeat
       after:absolute after:-z-10 after:-bottom-20 md:after:bottom-auto md:after:top-10 after:-right-5 md:after:right-10
-      after:w-48 md:after:w-105.5 after:h-41 md:after:h-89.5 after:bg-[url('/images/top/shape05.png')] after:bg-contain after:bg-no-repeat">
+      after:w-48 md:after:w-105.5 after:h-41 md:after:h-89.5 after:bg-[url('/images/top/shape05.webp')] after:bg-contain after:bg-no-repeat">
       <SectionTitle en="Use cases">活用シーン</SectionTitle>
 
       <div className="flex flex-col md:flex-row justify-center gap-7 md:gap-20 px-5">

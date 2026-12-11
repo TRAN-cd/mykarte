@@ -5,35 +5,37 @@ import Link from "next/link";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { supabase } from "@/app/_libs/supabase";
+import { useGuestLogin } from "@/app/_hooks/useGuestLogin";
 
 export default function Mv() {
-  const router = useRouter();
-  const [isGuestLoggingIn, setIsGuestLoggingIn] = useState(false);
-  const [guestLoginError, setGuestLoginError] = useState<string | null>(null);
+  const { guestLogin, isGuestLoggingIn, guestLoginError } = useGuestLogin();
+  // const router = useRouter();
+  // const [isGuestLoggingIn, setIsGuestLoggingIn] = useState(false);
+  // const [guestLoginError, setGuestLoginError] = useState<string | null>(null);
 
-  const handleGuestLogin = async () => {
-    setIsGuestLoggingIn(true);
-    setGuestLoginError(null);
-    try {
-      const response = await fetch("/api/guest-login", { method: "POST" });
-      if (!response.ok) throw new Error();
+  // const handleGuestLogin = async () => {
+  //   setIsGuestLoggingIn(true);
+  //   setGuestLoginError(null);
+  //   try {
+  //     const response = await fetch("/api/guest-login", { method: "POST" });
+  //     if (!response.ok) throw new Error();
 
-      const { accessToken, refreshToken } = await response.json();
-      const { error } = await supabase.auth.setSession({
-        access_token: accessToken,
-        refresh_token: refreshToken,
-      });
-      if (error) throw error;
+  //     const { accessToken, refreshToken } = await response.json();
+  //     const { error } = await supabase.auth.setSession({
+  //       access_token: accessToken,
+  //       refresh_token: refreshToken,
+  //     });
+  //     if (error) throw error;
 
-      router.push("/mykarte");
-    } catch {
-      setGuestLoginError(
-        "ゲストログインに失敗しました。時間をおいて再度お試しください。"
-      );
-    } finally {
-      setIsGuestLoggingIn(false);
-    }
-  };
+  //     router.push("/mykarte");
+  //   } catch {
+  //     setGuestLoginError(
+  //       "ゲストログインに失敗しました。時間をおいて再度お試しください。"
+  //     );
+  //   } finally {
+  //     setIsGuestLoggingIn(false);
+  //   }
+  // };
 
   const common = {
     alt: "myカルテのホーム画面",
@@ -60,7 +62,7 @@ export default function Mv() {
   });
 
   return (
-    <section className="flex flex-col md:flex-row items-center gap-8 md:gap-20 w-full md:w-290 mx-auto pt-25 md:pt-40">
+    <section id="mv" className="flex flex-col md:flex-row items-center gap-8 md:gap-20 w-full md:w-290 mx-auto pt-25 md:pt-40">
       <div className="flex flex-col-reverse md:flex-col items-center">
         <div className="flex flex-col items-center gap-5 md:gap-6">
           <div className="flex flex-col items-center gap-2.5 md:gap-2">
@@ -75,7 +77,7 @@ export default function Mv() {
                 width={352}
                 height={72}
                 alt="myカルテ"
-                className="w-72.5 md:w-88 h-auto"
+                className="w-50 md:w-88 h-auto"
                 preload
               />
             </h2>
@@ -94,7 +96,7 @@ export default function Mv() {
               <li>
                 <button
                   type="button"
-                  onClick={handleGuestLogin}
+                  onClick={guestLogin}
                   disabled={isGuestLoggingIn}
                   className="block rounded-[0.3125rem] py-2 px-5 whitespace-nowrap font-bold text-sm tracking-wider text-center border md:border-2 duration-300 cursor-pointer bg-(--color-bg) text-(--color-primary) border-(--color-primary) hover:bg-(--color-primary) hover:text-white disabled:opacity-50 disabled:cursor-not-allowed"
                 >

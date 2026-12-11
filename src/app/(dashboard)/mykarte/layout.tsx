@@ -34,7 +34,7 @@ export default function DashboardLayout({
   const { isGuest, isLoading } = useIsGuest()
 
   return (
-    <div className="flex flex-col flex-1 bg-[url('/images/shared/bg.png')] bg-no-repeat bg-cover bg-fixed">
+    <div className="flex flex-col flex-1 bg-[url('/images/shared/bg.webp')] bg-no-repeat bg-cover bg-fixed">
       <main className="flex-1">
         <SpHeader />
         <div className="md:flex md:justify-center md:items-center md:px-5 md:h-screen">

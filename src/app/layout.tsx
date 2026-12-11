@@ -14,9 +14,28 @@ const enFont = Plus_Jakarta_Sans({
   variable: '--font-en',
 })
 
+const SITE_NAME = "myカルテ"
+const DESCRIPTION = "手軽に記録して、手軽に振り返る。体調や通院の記録をまとめて残せる、私専用の健康記録アプリです。"
+
 export const metadata: Metadata = {
-  title: "myカルテ",
-  description: "記憶に頼らず、自分の健康状態を振り返るための私専用カルテ",
+  metadataBase: new URL(process.env.NEXT_PUBLIC_APP_UR ?? "http://localhost:3001"),
+  title: {
+    default: `${SITE_NAME}｜健康記録アプリ`,
+    template: `%s｜${SITE_NAME}`,
+  },
+  description: DESCRIPTION,
+  openGraph: {
+    title: `${SITE_NAME}｜健康記録アプリ`,
+    description: DESCRIPTION,
+    siteName: SITE_NAME,
+    locale: "ja_JP",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${SITE_NAME}｜健康記録アプリ`,
+    description: DESCRIPTION,
+  },
 };
 
 export default function RootLayout({

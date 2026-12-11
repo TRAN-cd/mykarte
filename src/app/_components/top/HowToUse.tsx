@@ -9,7 +9,7 @@ const STEPS = [
 
 export default function HowToUse() {
   return (
-    <section id="use" className="pt-25 md:pt-30 isolate relative after:absolute after:-z-10 after:top-5 md:after:top-10 after:-right-10 md:after:right-10 after:w-47.5 md:after:w-60 after:h-50 md:after:h-70 after:bg-[url('/images/top/shape03.png')] after:bg-contain after:bg-no-repeat">
+    <section id="use" className="pt-25 md:pt-30 isolate relative after:absolute after:-z-10 after:top-5 md:after:top-10 after:-right-10 md:after:right-10 after:w-47.5 md:after:w-60 after:h-50 md:after:h-70 after:bg-[url('/images/top/shape03.webp')] after:bg-contain after:bg-no-repeat">
       <SectionTitle en="How to use">使い方</SectionTitle>
 
       <ol className="flex flex-col md:flex-row justify-center gap-15 md:gap-20 px-5">
