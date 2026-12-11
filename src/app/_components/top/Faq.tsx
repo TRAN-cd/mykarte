@@ -32,9 +32,9 @@ export default function Faq() {
   return (
     <section id="faq" className="pt-25 md:pt-30 isolate relative 
       before:absolute before:-z-10 before:top-36 md:before:top-20 before:-left-20 md:before:left-10
-      before:w-60 md:before:w-103 before:h-50 md:before:h-86 before:bg-[url('/images/top/shape07.png')] before:bg-contain before:bg-no-repeat
+      before:w-60 md:before:w-103 before:h-50 md:before:h-86 before:bg-[url('/images/top/shape07.webp')] before:bg-contain before:bg-no-repeat
       after:absolute after:-z-10 after:top-130 md:after:top-200 after:-right-20 md:after:right-0
-      after:w-80 md:after:w-100 after:h-100 md:after:h-120 after:bg-[url('/images/top/shape08.png')] after:bg-contain after:bg-no-repeat">
+      after:w-80 md:after:w-100 after:h-100 md:after:h-120 after:bg-[url('/images/top/shape08.webp')] after:bg-contain after:bg-no-repeat">
       <SectionTitle en="FAQ">よくあるご質問</SectionTitle>
 
       <ul className="max-w-270 mx-auto px-5 flex flex-col gap-5">
