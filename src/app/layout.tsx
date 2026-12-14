@@ -18,7 +18,7 @@ const SITE_NAME = "myカルテ"
 const DESCRIPTION = "手軽に記録して、手軽に振り返る。体調や通院の記録をまとめて残せる、私専用の健康記録アプリです。"
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_APP_UR ?? "http://localhost:3001"),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3001"),
   title: {
     default: `${SITE_NAME}｜健康記録アプリ`,
     template: `%s｜${SITE_NAME}`,
