@@ -225,15 +225,15 @@ export default function Page() {
                   <Image src="/images/shared/icon_office.svg" alt="" width={24} height={24} />
                   <p className="text-(--color-sub)">事業者名</p>
                 </dt>
-                <dd className="pl-8.25 md:pl-0 break-all">ダミー</dd>
+                <dd className="pl-8.25 md:pl-0 break-all">myカルテ運営者（個人開発）</dd>
               </dl>
-              <dl className="flex flex-col md:flex-row gap-1.5 md:gap-10 pb-3 border-b border-(--color-sub)/20">
+              {/* <dl className="flex flex-col md:flex-row gap-1.5 md:gap-10 pb-3 border-b border-(--color-sub)/20">
                 <dt className="flex gap-2.25 md:w-37 shrink-0">
                   <Image src="/images/shared/icon_place.svg" alt="" width={24} height={24} />
                   <p className="text-(--color-sub)">所在地</p>
                 </dt>
                 <dd className="pl-8.25 md:pl-0 break-all">ダミー</dd>
-              </dl>
+              </dl> */}
               <dl className="flex flex-col md:flex-row gap-1.5 md:gap-10 pb-3 border-b border-(--color-sub)/20">
                 <dt className="flex gap-2.25 md:w-37 shrink-0">
                   <Image src="/images/shared/icon_mail.svg" alt="" width={24} height={24} />
