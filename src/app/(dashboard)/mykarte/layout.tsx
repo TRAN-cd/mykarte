@@ -13,6 +13,8 @@ import { SidePanel } from "@/app/_components/SidePanel";
 import { useIsGuest } from "@/app/_hooks/useIsGuest";
 import { BottomNav } from "@/app/_components/BottomNav";
 import { SpHeader } from "@/app/_components/SpHeader";
+import { RoadmapLink } from "@/app/_components/RoadmapLink";
+
 
 const SIDEBAR_ITEMS = [
   { href: "/mykarte", icon: HomeIcon, label: "ホーム" },
@@ -61,6 +63,7 @@ export default function DashboardLayout({
                     )}
                   </div>
                   <ul className="ml-1.25 mr-5 mt-6">
+                    <RoadmapLink />
                     <LogoutButton />
                   </ul>
                 </div>
