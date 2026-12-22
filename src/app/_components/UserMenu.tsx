@@ -6,6 +6,7 @@ import { UserInfoCard } from "@/app/_components/UserInfoCard";
 import { LogoutButton } from "@/app/_components/LogoutButton";
 import { SettingIcon } from "@/app/_components/icons/SettingIcon";
 import { useIsGuest } from "@/app/_hooks/useIsGuest";
+import { RoadmapLink } from "@/app/_components/RoadmapLink";
 
 export const UserMenu = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -49,7 +50,7 @@ export const UserMenu = () => {
       {isMenuOpen && (
         <ul
           role="menu"
-          className="absolute right-0 top-full mt-2 w-40 z-50 bg-white rounded-[10px] border border-(--color-sub)/30 shadow-[0px_10px_30px_0px_rgba(28,43,36,0.1)] p-2"
+          className="absolute right-0 top-full mt-2 w-46 z-50 bg-white rounded-[10px] border border-(--color-sub)/30 shadow-[0px_10px_30px_0px_rgba(28,43,36,0.1)] p-2"
         >
           <li>
             {isGuest || isLoading ? (
@@ -72,6 +73,7 @@ export const UserMenu = () => {
               </Link>
             )}
           </li>
+          <RoadmapLink showLabel />
           <LogoutButton showLabel />
         </ul>
       )}
